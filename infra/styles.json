@@ -1,0 +1,188 @@
+[
+  {
+    "num": "01",
+    "id": "split-screen-whiteboard",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "02",
+    "id": "numbered-list-overlay",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "03",
+    "id": "gradient-backdrop-explainer",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "04",
+    "id": "giant-text-behind-head",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "05",
+    "id": "stacked-word-captions",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "06",
+    "id": "video-on-top-reaction",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "07",
+    "id": "dark-spotlight-text",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "08",
+    "id": "glass-ui-graphics",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "09",
+    "id": "big-word-app-cards",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "10",
+    "id": "scrapbook-collage",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "11",
+    "id": "glowing-keywords",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "12",
+    "id": "chrome-serif-text",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "13",
+    "id": "paper-pop-out",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "14",
+    "id": "demo-board-shorts",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "15",
+    "id": "long-video-to-reels",
+    "group": "On camera (vertical)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "16",
+    "id": "podcast-clip-styles",
+    "group": "Podcast clips",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "17",
+    "id": "dreamy-landscape-explainer",
+    "group": "Faceless",
+    "mode": "faceless"
+  },
+  {
+    "num": "18",
+    "id": "museum-poster-reel",
+    "group": "Faceless",
+    "mode": "faceless"
+  },
+  {
+    "num": "19",
+    "id": "paper-cutout-explainer",
+    "group": "Faceless",
+    "mode": "faceless"
+  },
+  {
+    "num": "20",
+    "id": "clean-grey-explainer",
+    "group": "Faceless",
+    "mode": "faceless"
+  },
+  {
+    "num": "21",
+    "id": "product-launch-promo",
+    "group": "Faceless",
+    "mode": "product-concept"
+  },
+  {
+    "num": "22",
+    "id": "feature-news-reel",
+    "group": "Faceless",
+    "mode": "product-concept"
+  },
+  {
+    "num": "23",
+    "id": "faceless-broll-reel",
+    "group": "Faceless",
+    "mode": "faceless"
+  },
+  {
+    "num": "24",
+    "id": "narrated-motion-graphics",
+    "group": "Faceless",
+    "mode": "faceless"
+  },
+  {
+    "num": "25",
+    "id": "saas-product-demo",
+    "group": "Faceless",
+    "mode": "product-concept"
+  },
+  {
+    "num": "26",
+    "id": "youtube-split-captions",
+    "group": "YouTube (wide)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "27",
+    "id": "youtube-hook-intro",
+    "group": "YouTube (wide)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "28",
+    "id": "flower-collage-intro",
+    "group": "YouTube (wide)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "29",
+    "id": "youtube-full-edit",
+    "group": "YouTube (wide)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "30",
+    "id": "youtube-broll-edit",
+    "group": "YouTube (wide)",
+    "mode": "presenter-dependent"
+  },
+  {
+    "num": "31",
+    "id": "youtube-simple-cuts",
+    "group": "YouTube (wide)",
+    "mode": "presenter-dependent"
+  }
+]
