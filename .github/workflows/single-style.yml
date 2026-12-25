@@ -1,0 +1,68 @@
+name: single-style-retry
+on:
+  workflow_dispatch:
+    inputs:
+      style_num: { description: 'Two-digit slot number', required: true, type: string }
+      style_id: { description: 'Exact style id', required: true, type: string }
+      time_limit_min: { description: 'Agent wall-clock budget in minutes', default: '150', required: true, type: string }
+      max_steps: { description: 'Max model steps', default: '180', required: true, type: string }
+permissions:
+  contents: read
+concurrency:
+  group: octopus-single-${{ inputs.style_num }}-${{ inputs.style_id }}
+  cancel-in-progress: false
+jobs:
+  single:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      UPSTREAM_REF: 'efac4376d531f1a1a7f720f00ece10b26d9725c5'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PYTHONUNBUFFERED: '1'
+      REELS_HOME: ${{ github.workspace }}/reels
+      OUT_DIR: ${{ github.workspace }}/out
+      UPSTREAM_ROOT: ${{ github.workspace }}/upstream
+      SKILLS_ROOT: ${{ github.workspace }}/upstream/skills
+      REPO_ROOT: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install ffmpeg, upstream skills and Python dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install -q --upgrade pip
+          git clone --depth 1 https://github.com/ryansimmpson/reels-edit.git upstream
+          git -C upstream fetch --depth 1 origin $UPSTREAM_REF
+          git -C upstream checkout -q FETCH_HEAD
+          echo "upstream at $(git -C upstream rev-parse --short HEAD)"
+          python -m pip install -q -r upstream/requirements.txt edge-tts
+          python -c "import numpy, PIL, scipy, cv2, mediapipe, faster_whisper, edge_tts; print('python deps ok')"
+      - name: Install HyperFrames skills cache
+        run: |
+          set -euo pipefail
+          npx --yes hyperframes@0.10.41 skills 2>&1 | tail -3
+      - name: Run one style agent
+        env:
+          COMMANDCODE_API_KEY: ${{ secrets.COMMANDCODE_API_KEY }}
+          STYLE_ID: ${{ inputs.style_id }}
+          STYLE_NUM: ${{ inputs.style_num }}
+          SLOT_STYLES: '${{ inputs.style_num }}:${{ inputs.style_id }}'
+          AGENT_TIME_LIMIT_MIN: ${{ inputs.time_limit_min }}
+          AGENT_MAX_STEPS: ${{ inputs.max_steps }}
+        run: |
+          set -euo pipefail
+          echo "style=$SLOT_STYLES; timeLimit=$AGENT_TIME_LIMIT_MIN; steps=$AGENT_MAX_STEPS"
+          node infra/agent/run_slot.mjs
+      - name: Upload single-style outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: single-${{ inputs.style_num }}-${{ inputs.style_id }}-${{ github.run_id }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 1

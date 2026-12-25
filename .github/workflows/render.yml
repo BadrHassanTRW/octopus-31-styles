@@ -1,0 +1,129 @@
+name: render-31-octopus
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: octopus-render-31
+  cancel-in-progress: false
+jobs:
+  render:
+    name: ${{ matrix.slot }} — ${{ matrix.label }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - slot: 's01'
+            styles: '14:demo-board-shorts'
+            label: '14:demo-board-shorts'
+          - slot: 's02'
+            styles: '15:long-video-to-reels'
+            label: '15:long-video-to-reels'
+          - slot: 's03'
+            styles: '16:podcast-clip-styles'
+            label: '16:podcast-clip-styles'
+          - slot: 's04'
+            styles: '20:clean-grey-explainer'
+            label: '20:clean-grey-explainer'
+          - slot: 's05'
+            styles: '21:product-launch-promo'
+            label: '21:product-launch-promo'
+          - slot: 's06'
+            styles: '25:saas-product-demo'
+            label: '25:saas-product-demo'
+          - slot: 's07'
+            styles: '27:youtube-hook-intro'
+            label: '27:youtube-hook-intro'
+          - slot: 's08'
+            styles: '29:youtube-full-edit'
+            label: '29:youtube-full-edit'
+          - slot: 's09'
+            styles: '30:youtube-broll-edit'
+            label: '30:youtube-broll-edit'
+          - slot: 's10'
+            styles: '01:split-screen-whiteboard,31:youtube-simple-cuts'
+            label: '01:split-screen-whiteboard + 31:youtube-simple-cuts'
+          - slot: 's11'
+            styles: '02:numbered-list-overlay,17:dreamy-landscape-explainer'
+            label: '02:numbered-list-overlay + 17:dreamy-landscape-explainer'
+          - slot: 's12'
+            styles: '03:gradient-backdrop-explainer,24:narrated-motion-graphics'
+            label: '03:gradient-backdrop-explainer + 24:narrated-motion-graphics'
+          - slot: 's13'
+            styles: '04:giant-text-behind-head,19:paper-cutout-explainer'
+            label: '04:giant-text-behind-head + 19:paper-cutout-explainer'
+          - slot: 's14'
+            styles: '05:stacked-word-captions,13:paper-pop-out'
+            label: '05:stacked-word-captions + 13:paper-pop-out'
+          - slot: 's15'
+            styles: '06:video-on-top-reaction,22:feature-news-reel'
+            label: '06:video-on-top-reaction + 22:feature-news-reel'
+          - slot: 's16'
+            styles: '07:dark-spotlight-text,18:museum-poster-reel'
+            label: '07:dark-spotlight-text + 18:museum-poster-reel'
+          - slot: 's17'
+            styles: '08:glass-ui-graphics,28:flower-collage-intro'
+            label: '08:glass-ui-graphics + 28:flower-collage-intro'
+          - slot: 's18'
+            styles: '09:big-word-app-cards,26:youtube-split-captions'
+            label: '09:big-word-app-cards + 26:youtube-split-captions'
+          - slot: 's19'
+            styles: '10:scrapbook-collage,23:faceless-broll-reel'
+            label: '10:scrapbook-collage + 23:faceless-broll-reel'
+          - slot: 's20'
+            styles: '11:glowing-keywords,12:chrome-serif-text'
+            label: '11:glowing-keywords + 12:chrome-serif-text'
+    env:
+      UPSTREAM_REF: 'efac4376d531f1a1a7f720f00ece10b26d9725c5'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PYTHONUNBUFFERED: '1'
+      REELS_HOME: ${{ github.workspace }}/reels
+      OUT_DIR: ${{ github.workspace }}/out
+      UPSTREAM_ROOT: ${{ github.workspace }}/upstream
+      SKILLS_ROOT: ${{ github.workspace }}/upstream/skills
+      REPO_ROOT: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg, upstream skills and Python dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install -q --upgrade pip
+          git clone --depth 1 https://github.com/ryansimmpson/reels-edit.git upstream
+          git -C upstream fetch --depth 1 origin $UPSTREAM_REF
+          git -C upstream checkout -q FETCH_HEAD
+          echo "upstream at $(git -C upstream rev-parse --short HEAD)"
+          python -m pip install -q -r upstream/requirements.txt edge-tts
+          python -c "import numpy, PIL, scipy, cv2, mediapipe, faster_whisper, edge_tts; print('python deps ok')"
+      - name: Install HyperFrames skills cache
+        run: |
+          set -euo pipefail
+          npx --yes hyperframes@0.10.41 skills 2>&1 | tail -3
+      - name: Run style agent(s)
+        env:
+          COMMANDCODE_API_KEY: ${{ secrets.COMMANDCODE_API_KEY }}
+          SLOT_NAME: ${{ matrix.slot }}
+          SLOT_STYLES: ${{ matrix.styles }}
+          AGENT_TIME_LIMIT_MIN: '280'
+          AGENT_MAX_STEPS: '230'
+        run: |
+          set -euo pipefail
+          echo "slot=$SLOT_NAME styles=$SLOT_STYLES; ref=${GITHUB_SHA::7}"
+          node infra/agent/run_slot.mjs
+      - name: Upload outputs for this slot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: octopus-${{ matrix.slot }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 1

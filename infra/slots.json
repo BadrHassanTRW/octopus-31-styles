@@ -1,0 +1,102 @@
+[
+  {
+    "slot": "s01",
+    "styles": "14:demo-board-shorts",
+    "label": "14:demo-board-shorts"
+  },
+  {
+    "slot": "s02",
+    "styles": "15:long-video-to-reels",
+    "label": "15:long-video-to-reels"
+  },
+  {
+    "slot": "s03",
+    "styles": "16:podcast-clip-styles",
+    "label": "16:podcast-clip-styles"
+  },
+  {
+    "slot": "s04",
+    "styles": "20:clean-grey-explainer",
+    "label": "20:clean-grey-explainer"
+  },
+  {
+    "slot": "s05",
+    "styles": "21:product-launch-promo",
+    "label": "21:product-launch-promo"
+  },
+  {
+    "slot": "s06",
+    "styles": "25:saas-product-demo",
+    "label": "25:saas-product-demo"
+  },
+  {
+    "slot": "s07",
+    "styles": "27:youtube-hook-intro",
+    "label": "27:youtube-hook-intro"
+  },
+  {
+    "slot": "s08",
+    "styles": "29:youtube-full-edit",
+    "label": "29:youtube-full-edit"
+  },
+  {
+    "slot": "s09",
+    "styles": "30:youtube-broll-edit",
+    "label": "30:youtube-broll-edit"
+  },
+  {
+    "slot": "s10",
+    "styles": "01:split-screen-whiteboard,31:youtube-simple-cuts",
+    "label": "01:split-screen-whiteboard + 31:youtube-simple-cuts"
+  },
+  {
+    "slot": "s11",
+    "styles": "02:numbered-list-overlay,17:dreamy-landscape-explainer",
+    "label": "02:numbered-list-overlay + 17:dreamy-landscape-explainer"
+  },
+  {
+    "slot": "s12",
+    "styles": "03:gradient-backdrop-explainer,24:narrated-motion-graphics",
+    "label": "03:gradient-backdrop-explainer + 24:narrated-motion-graphics"
+  },
+  {
+    "slot": "s13",
+    "styles": "04:giant-text-behind-head,19:paper-cutout-explainer",
+    "label": "04:giant-text-behind-head + 19:paper-cutout-explainer"
+  },
+  {
+    "slot": "s14",
+    "styles": "05:stacked-word-captions,13:paper-pop-out",
+    "label": "05:stacked-word-captions + 13:paper-pop-out"
+  },
+  {
+    "slot": "s15",
+    "styles": "06:video-on-top-reaction,22:feature-news-reel",
+    "label": "06:video-on-top-reaction + 22:feature-news-reel"
+  },
+  {
+    "slot": "s16",
+    "styles": "07:dark-spotlight-text,18:museum-poster-reel",
+    "label": "07:dark-spotlight-text + 18:museum-poster-reel"
+  },
+  {
+    "slot": "s17",
+    "styles": "08:glass-ui-graphics,28:flower-collage-intro",
+    "label": "08:glass-ui-graphics + 28:flower-collage-intro"
+  },
+  {
+    "slot": "s18",
+    "styles": "09:big-word-app-cards,26:youtube-split-captions",
+    "label": "09:big-word-app-cards + 26:youtube-split-captions"
+  },
+  {
+    "slot": "s19",
+    "styles": "10:scrapbook-collage,23:faceless-broll-reel",
+    "label": "10:scrapbook-collage + 23:faceless-broll-reel"
+  },
+  {
+    "slot": "s20",
+    "styles": "11:glowing-keywords,12:chrome-serif-text",
+    "label": "11:glowing-keywords + 12:chrome-serif-text"
+  }
+]

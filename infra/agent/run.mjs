@@ -237,7 +237,7 @@ async function handleViewImage(args) {
   const b64 = (await fsp.readFile(fp)).toString("base64");
   const q = String(args.question || "You are a strict video art director doing visual QA. Describe exactly what you see in this rendered frame: layout, legibility, subject, colour, any overlap, clipping, off-screen elements, empty areas, or low-contrast text. Then give concise actionable fixes if needed.");
   log("STEP view_image " + clipText(fp, 160) + " (" + Math.round(st.size / 1024) + " KB)");
-  const body = { model: VISION_MODEL, messages: [{ role: "user", content: [{ type: "text", text: q }, { type: "image_url", image_url: { url: "data:" + mime + ";base64," + b64 } }] }], max_tokens: 800, temperature: 0.1 };
+  const body = { model: VISION_MODEL, messages: [{ role: "user", content: [{ type: "text", text: q }, { type: "image_url", image_url: { url: "data:" + mime + ";base64," + b64 } }] }], max_tokens: 1600, temperature: 0.1 };
   const resp = await requestChat(body, 4);
   const out = resp.choices?.[0]?.message?.content || "(vision model returned no text)";
   log("  vision: " + clipText(out.replace(/\s+/g, " "), 240));
