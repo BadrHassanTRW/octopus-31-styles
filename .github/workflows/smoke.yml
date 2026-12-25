@@ -5,12 +5,20 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
       - name: Check runner tools and HyperFrames
         run: |
           set -euo pipefail
@@ -18,10 +26,14 @@ jobs:
           uname -a
           node --version
           npm --version
-          python3 --version
+          python --version
           ffmpeg -version | head -1
-          (google-chrome --version || chromium --version || chromium-browser --version) 2>&1 | head -2 || true
+          ffprobe -version | head -1
+          for b in google-chrome chromium chromium-browser; do command -v $b || true; done
+          ls -d /opt/google/chrome /usr/bin/google-chrome* 2>/dev/null || true
           df -h / | tail -1
           echo '=== hyperframes ==='
-          npx --yes hyperframes@0.10.41 --help | head -40 || true
+          npx --yes hyperframes@0.10.41 --help 2>&1 | head -50 || true
+          echo '=== hyperframes skills ==='
+          npx --yes hyperframes@0.10.41 skills 2>&1 | tail -10 || true
           echo '=== smoke done ==='
